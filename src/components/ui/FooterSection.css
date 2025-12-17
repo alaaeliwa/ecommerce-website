@@ -1,0 +1,157 @@
+.footer {
+  background-color: #000;
+  color: white;
+  padding: 60px 0;
+  width: 100%;
+}
+
+.footer-container {
+  max-width: 100%;
+  margin: 0 100px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 80px;
+  margin-bottom: 60px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-column h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.footer-column p,
+.footer-column a {
+  font-size: 16px;
+  color: white;
+  opacity: 0.9;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.footer-column a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.subtitle {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.desc {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.subscribe-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid #f9f9f9;
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-top: 10px;
+}
+
+.footer-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  flex: 1;
+}
+
+.footer-input::placeholder {
+  color: #f9f9f9;
+  opacity: 0.5;
+}
+
+.send-btn {
+  background: none !important;
+  color: white;
+  border: none !important;
+  cursor: pointer;
+}
+
+.download-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.qr {
+  width: 80px;
+  height: 80px;
+  border: 2px solid white;
+}
+
+.app-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-links img {
+  width: 110px;
+  height: 35px;
+  object-fit: contain;
+  background: black;
+  border-radius: 6px;
+}
+
+.small-text {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.social-btn {
+  width: 30px;
+  height: 30px;
+  background: none !important;
+  border: none !important;
+  color: white;
+  cursor: pointer;
+}
+
+.social-btn:hover {
+  opacity: 0.7 !important;
+}
+
+.footer-bottom {
+  opacity: 0.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.divider {
+  border: none;
+  height: 1px;
+  background-color: #e5e7eb;
+  width: 100%;
+  margin: 0;
+}
+
+.copyright {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}

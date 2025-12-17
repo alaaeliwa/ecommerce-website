@@ -1,0 +1,153 @@
+.login-page {
+  background-color: #fff;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+.login-content {
+  display: flex;
+  min-height: 700px;
+}
+
+.login-image {
+  flex: 1;
+  background-color: #cbe4e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+.login-form-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 135px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 371px;
+}
+
+.login-box h1 {
+  font-size: 36px;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 12px;
+}
+
+.login-box p {
+  color: #666;
+  margin-bottom: 48px;
+}
+
+.login-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.login-input {
+  border: none;
+  border-bottom: 1px solid #ccc;
+  height: 32px;
+  padding: 4px 0;
+  font-size: 16px;
+  outline: none;
+}
+
+.login-input:focus {
+  border-color: #000;
+}
+
+.login-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.login-button {
+  background-color: #db4444;
+  color: #fff;
+  padding: 12px 32px;
+  height: 56px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.login-button:hover {
+  background-color: #b73333;
+}
+
+.forgot-link {
+  color: #db4444;
+  text-decoration: none;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 4px;
+}
+
+.google-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.login-toggle {
+  text-align: center;
+  color: #555;
+  margin-top: 32px;
+}
+
+.login-toggle button {
+  border: none;
+  background: none;
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-toggle button:hover {
+  text-decoration: underline;
+}
+
+/* ✅ Responsive for small screens */
+@media (max-width: 768px) {
+  .login-content {
+    flex-direction: column;
+  }
+
+  .login-form-container {
+    padding: 40px 20px;
+  }
+
+  .login-image {
+    height: 300px;
+  }
+
+  .login-box h1 {
+    font-size: 28px;
+  }
+}

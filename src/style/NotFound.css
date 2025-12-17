@@ -1,0 +1,40 @@
+.notfound-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.notfound-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 40px 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.notfound-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.notfound-icon {
+  font-size: 32px;
+}
+
+.notfound-card h1 {
+  font-size: 22px;
+  color: #333;
+  font-weight: 700;
+}
+
+.notfound-card p {
+  font-size: 14px;
+  color: #777;
+}

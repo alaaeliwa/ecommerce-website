@@ -1,0 +1,42 @@
+/*  top banner */
+.top-banner {
+  padding: 0 10%;
+  background-color: #000;
+  color: white;
+  height: 48px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.top-banner-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 80%;
+}
+.sale-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sale-text p {
+  margin-right: 10px;
+  font-size: 14px;
+  display: inline-block;
+}
+
+.shop-now {
+  background: none;
+  border: none;
+  color: white;
+  text-decoration: underline;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

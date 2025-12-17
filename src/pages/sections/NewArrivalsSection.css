@@ -1,0 +1,198 @@
+.arrival-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  padding: 60px 100px;
+}
+
+.arrival-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.label-line {
+  width: 20px;
+  height: 40px;
+  background-color: #db4444;
+  border-radius: 6px;
+}
+
+.header-label h3 {
+  color: #db4444;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.arrival-header h2 {
+  color: #111827;
+  font-size: 36px;
+  font-weight: 600;
+}
+
+/* Layout */
+.arrival-layout {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* Left large card */
+.arrival-large-card {
+  position: relative;
+  width: 570px;
+  height: 600px;
+  background-color: #000;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.large-image {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  top: 80px;
+  left: 30px;
+  object-fit: contain;
+}
+
+.large-content {
+  position: absolute;
+  bottom: 50px;
+  left: 40px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 250px;
+}
+
+.large-content h3 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.large-content p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.shop-now {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.shop-now .underline {
+  width: 80px;
+  height: 1px;
+  background-color: white;
+  opacity: 0.5;
+  margin-top: 2px;
+}
+
+/* Right column */
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Medium card */
+.arrival-medium-card {
+  position: relative;
+  width: 570px;
+  height: 284px;
+  background-color: #0d0d0d;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.medium-image {
+  position: absolute;
+  right: 0;
+  width: 400px;
+  height: 280px;
+  object-fit: cover;
+}
+
+.medium-content {
+  position: absolute;
+  top: 100px;
+  left: 30px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 260px;
+}
+
+.medium-content h3 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Small product cards */
+.small-products {
+  display: flex;
+  gap: 30px;
+}
+
+.small-card {
+  position: relative;
+  width: 270px;
+  height: 284px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.ellipse {
+  position: absolute;
+  width: 270px;
+  height: 284px;
+  top: 0;
+  left: 0;
+  opacity: 0.3;
+}
+
+.small-image {
+  position: absolute;
+  width: 190px;
+  height: 220px;
+  top: 30px;
+  left: 40px;
+  object-fit: contain;
+}
+
+.small-content {
+  position: absolute;
+  bottom: 30px;
+  left: 20px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.small-content h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.small-content p {
+  font-size: 14px;
+  opacity: 0.9;
+}

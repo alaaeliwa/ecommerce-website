@@ -1,0 +1,180 @@
+.checkout-page {
+  background-color: #f9fafb;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.checkout-container {
+  padding: 40px 135px;
+}
+
+.breadcrumb {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+.breadcrumb a {
+  color: #555;
+  text-decoration: none;
+}
+.breadcrumb a:hover {
+  color: #000;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 40px;
+}
+
+.checkout-form {
+  display: flex;
+  gap: 150px;
+  align-items: flex-start;
+}
+
+/* Left Section */
+.billing-info {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  max-width: 470px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  color: #666;
+  font-size: 14px;
+}
+
+.form-group span {
+  color: #e44;
+}
+
+.form-group input {
+  height: 50px;
+  border: none;
+  background-color: #eef2f4;
+  padding: 0 10px;
+  border-radius: 6px;
+}
+
+/* Checkbox */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox-group label {
+  font-size: 14px;
+  color: #444;
+}
+
+/* Right Section */
+.order-summary {
+  width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-left img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* Totals */
+.totals {
+  border-top: 1px solid #ddd;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.totals .line {
+  display: flex;
+  justify-content: space-between;
+}
+
+.totals .total {
+  font-weight: 600;
+  color: #000;
+}
+
+/* Payment */
+.payment-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.payment-section label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+/* Coupon & Button */
+.coupon {
+  display: flex;
+  gap: 10px;
+}
+.coupon input {
+  flex: 1;
+  height: 50px;
+  border: 1px solid #000;
+  padding: 0 10px;
+  border-radius: 6px;
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.btn.primary {
+  background-color: #db4444;
+  color: #fff;
+}
+.btn.primary:hover {
+  background-color: #c33;
+}
+
+/* Empty Cart */
+.empty-cart {
+  text-align: center;
+  padding: 100px 20px;
+}
+.empty-cart p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 20px;
+}
