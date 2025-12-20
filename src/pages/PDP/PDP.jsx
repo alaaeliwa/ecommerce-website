@@ -4,17 +4,20 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { FooterSection } from "../../components/ui/FooterSection";
 import { useProduct, useProducts } from "../../hooks/useProducts";
 import { useCart } from "../../context/CartContext";
+import { useFavorites } from "../../context/FavoritesContext";
 import { Navbar } from "../../components/ui/Navbar";
 import { TopBanner } from "../../components/ui/TopBanner";
 import { ProductCard } from "../../components/ui/ProductCard";
+import { Skeleton } from "../../components/ui/Skeleton";
 import "./PDP.css";
 
 export default function PDP() {
   const { id } = useParams();
   const productId = parseInt(id || "0", 10);
-  const { data: product, isLoading, error } = useProduct(productId);
+  const { data: product, isLoading, error, refetch } = useProduct(productId);
   const { data: allProducts } = useProducts();
   const { addToCart } = useCart();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const navigate = useNavigate();
 
   const [quantity, setQuantity] = useState(1);
@@ -44,8 +47,25 @@ export default function PDP() {
       <div className="product-page">
         <TopBanner />
         <Navbar />
-        <div className="loading">
-          <div className="spinner"></div>
+        <div className="product-container" style={{ marginTop: "40px" }}>
+          <div className="product-content">
+            <div className="product-images">
+               <div className="thumbnails">
+                 <Skeleton width="100%" height="80px" />
+                 <Skeleton width="100%" height="80px" />
+                 <Skeleton width="100%" height="80px" />
+                 <Skeleton width="100%" height="80px" />
+               </div>
+               <Skeleton width="100%" height="500px" />
+            </div>
+            <div className="product-info">
+              <Skeleton width="60%" height="40px" style={{ marginBottom: "20px" }} />
+              <Skeleton width="30%" height="20px" style={{ marginBottom: "20px" }} />
+              <Skeleton width="20%" height="30px" style={{ marginBottom: "30px" }} />
+              <Skeleton width="100%" height="100px" style={{ marginBottom: "30px" }} />
+              <Skeleton width="40%" height="50px" />
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -56,15 +76,25 @@ export default function PDP() {
       <div className="product-page">
         <TopBanner />
         <Navbar />
-        <div className="not-found">
-          <p>Product not found</p>
-          <Link to="/" className="btn primary">
+        <div className="not-found" style={{ textAlign: "center", padding: "100px 0" }}>
+          <h2>Oops! Something went wrong.</h2>
+          <p style={{ margin: "20px 0", color: "#666" }}>Failed to load product details.</p>
+          <button 
+            onClick={() => refetch()} 
+            className="btn primary"
+            style={{ marginRight: "10px" }}
+          >
+            Try Again
+          </button>
+          <Link to="/" className="btn" style={{ border: "1px solid #ccc" }}>
             Back to Home
           </Link>
         </div>
       </div>
     );
   }
+
+  const isFav = isFavorite(product.id);
 
   return (
     <div className="product-page">
@@ -73,7 +103,7 @@ export default function PDP() {
 
       <div className="product-container">
         <div className="breadcrumb">
-          <Link to="/">Account</Link> /{" "}
+          <Link to="/">Home</Link> /{" "}
           <span className="category">{product.category}</span> /{" "}
           <span className="title">{product.title}</span>
         </div>
@@ -152,8 +182,15 @@ export default function PDP() {
               <button className="btn primary" onClick={handleAddToCart}>
                 Buy Now
               </button>
-              <button className="icon-btn">
-                <Heart />
+              <button 
+                className={`icon-btn ${isFav ? "active" : ""}`}
+                onClick={() => toggleFavorite(product)}
+                style={{ border: isFav ? "1px solid #db4444" : "1px solid #ccc" }}
+              >
+                <Heart 
+                  fill={isFav ? "#db4444" : "none"} 
+                  color={isFav ? "#db4444" : "currentColor"} 
+                />
               </button>
             </div>
 

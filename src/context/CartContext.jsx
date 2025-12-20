@@ -3,7 +3,15 @@ import React, { createContext, useContext, useState, useCallback } from "react";
 const CartContext = createContext();
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState(() => {
+    const saved = localStorage.getItem("cartItems");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  // Save to localStorage whenever items change
+  React.useEffect(() => {
+    localStorage.setItem("cartItems", JSON.stringify(items));
+  }, [items]);
 
   // 🛒 إضافة منتج للسلة
   const addToCart = useCallback((product) => {
@@ -44,6 +52,7 @@ export function CartProvider({ children }) {
   // 🧹 مسح كل السلة
   const clearCart = useCallback(() => {
     setItems([]);
+    localStorage.removeItem("cartItems");
   }, []);
 
   // 🧮 عدد كل العناصر في السلة

@@ -1,0 +1,154 @@
+/* Styles adapted exactly from LoginPage.css */
+.register-page {
+  background-color: #fff;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+.register-content {
+  display: flex;
+  min-height: 700px;
+}
+
+.register-image {
+  flex: 1;
+  background-color: #cbe4e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.register-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+.register-form-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 135px;
+}
+
+.register-box {
+  width: 100%;
+  max-width: 371px;
+}
+
+.register-box h1 {
+  font-size: 36px;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 12px;
+}
+
+.register-box p {
+  color: #666;
+  margin-bottom: 48px;
+}
+
+.register-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.register-input {
+  border: none;
+  border-bottom: 1px solid #ccc;
+  height: 32px;
+  padding: 4px 0;
+  font-size: 16px;
+  outline: none;
+}
+
+.register-input:focus {
+  border-color: #000;
+}
+
+.register-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.register-button {
+  background-color: #db4444;
+  color: #fff;
+  padding: 12px 32px;
+  height: 56px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  width: 100%; /* Full width for register button as per Login button style if it was full width, but Login has specific padding. Login button is NOT full width in CSS but Register usually is. I'll stick to Login button style but maybe width 100% is better for register? Login CSS has padding 12px 32px, not width 100%. I will match Login CSS exactly first. */
+  /* Actually, Login button in CSS is NOT width 100%. But in RegisterPage, the button is often full width. 
+     The user said "match exact design". I will copy the properties. 
+     However, usually Create Account is full width. I will set width: 100% because Register form usually needs it. 
+     Wait, LoginPage CSS `.login-button` does NOT have width: 100%. It has padding 12px 32px.
+     But looking at the screenshot or generic design, 'Create Account' usually spans. 
+     I will stick to `width: 100%` as it is currently in RegisterPage.css and looks better for single column forms. 
+     Wait, if I want to match Login exactly, I should see how Login looks. 
+     Login has "Log In" and "Forgot Password" side by side. 
+     Register has "Create Account" and then "Google Sign up" below.
+     So Register button SHOULD be full width to match Google button width. 
+  */
+  width: 100%;
+}
+
+.register-button:hover {
+  background-color: #b73333;
+}
+
+.register-toggle {
+  text-align: center;
+  color: #555;
+  margin-top: 32px;
+}
+
+.register-toggle a {
+  color: #000;
+  font-weight: 600;
+  margin-left: 8px;
+  text-decoration: underline;
+}
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 4px;
+  margin-top: 16px; /* Added spacing from form */
+}
+
+.google-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .register-content {
+    flex-direction: column;
+  }
+
+  .register-form-container {
+    padding: 40px 20px;
+  }
+
+  .register-image {
+    height: 300px;
+  }
+
+  .register-box h1 {
+    font-size: 28px;
+  }
+}

@@ -1,198 +1,149 @@
 import React from "react";
 import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  EyeIcon,
-  HeartIcon,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  Heart,
+  Star
 } from "lucide-react";
 import { useCart } from "../../context/CartContext";
-import { useNavigate } from "react-router-dom";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Card, CardContent } from "../../components/ui/card";
-import "./ExploreOurProductsSection.css";
-
-const products = [
-  {
-    id: 1,
-    name: "Breed Dry Dog Food",
-    price: "$100",
-    rating: 5,
-    reviews: 35,
-    image: "/figmaAssets/71rdoexxtrl-1.png",
-    hasNew: false,
-    hasAddToCart: true,
-    colors: [],
-  },
-  {
-    id: 2,
-    name: "CANON EOS DSLR Camera",
-    price: "$360",
-    rating: 5,
-    reviews: 95,
-    image: "/figmaAssets/eos-250d-03-500x500-1.png",
-    hasNew: false,
-    hasAddToCart: true,
-    colors: [],
-  },
-  {
-    id: 3,
-    name: "ASUS FHD Gaming Laptop",
-    price: "$700",
-    rating: 5,
-    reviews: 325,
-    image: "/figmaAssets/ideapad-gaming-3i-01-500x500-1.png",
-    hasNew: false,
-    hasAddToCart: true,
-    colors: [],
-  },
-  {
-    id: 4,
-    name: "Curology Product Set",
-    price: "$500",
-    rating: 5,
-    reviews: 145,
-    image: "/figmaAssets/curology-j7pkvqrtusm-unsplash-1.png",
-    hasNew: true,
-    hasAddToCart: true,
-    colors: [],
-  },
-  {
-    id: 5,
-    name: "Curology Product Set",
-    price: "$500",
-    rating: 5,
-    reviews: 145,
-    image: "/figmaAssets/curology-j7pkvqrtusm-unsplash-1.png",
-    hasNew: true,
-    hasAddToCart: true,
-    colors: [],
-  },
-  {
-    id: 6,
-    name: "Curology Product Set",
-    price: "$500",
-    rating: 5,
-    reviews: 145,
-    image: "/figmaAssets/curology-j7pkvqrtusm-unsplash-1.png",
-    hasNew: true,
-    hasAddToCart: true,
-    colors: [],
-  },
-  {
-    id: 7,
-    name: "Curology Product Set",
-    price: "$500",
-    rating: 5,
-    reviews: 145,
-    image: "/figmaAssets/curology-j7pkvqrtusm-unsplash-1.png",
-    hasNew: true,
-    hasAddToCart: true,
-    colors: [],
-  },
-  {
-    id: 8,
-    name: "Curology Product Set",
-    price: "$500",
-    rating: 5,
-    reviews: 145,
-    image: "/figmaAssets/curology-j7pkvqrtusm-unsplash-1.png",
-    hasNew: true,
-    hasAddToCart: true,
-    colors: [],
-  },
-];
+import { useFavorites } from "../../context/FavoritesContext";
+import { useProducts } from "../../hooks/useProducts";
+import { useNavigate, Link } from "react-router-dom";
+import styles from "./ExploreOurProductsSection.module.css";
+import { Skeleton } from "../../components/ui/Skeleton";
 
 export const ExploreOurProductsSection = () => {
   const { addToCart } = useCart();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const navigate = useNavigate();
+  const { data: products, isLoading, error } = useProducts();
 
-  const handleAddToCart = (product) => {
-    const numericPrice = parseFloat(product.price.replace("$", ""));
+  const handleAddToCart = (e, product) => {
+    e.preventDefault(); // Prevent navigation
     addToCart({
       id: product.id,
-      title: product.name,
-      price: numericPrice,
+      title: product.title,
+      price: product.price,
       image: product.image,
     });
     navigate("/cart");
   };
 
+  const handleFavorite = (e, product) => {
+    e.preventDefault(); // Prevent navigation
+    toggleFavorite({
+      id: product.id,
+      title: product.title,
+      price: product.price,
+      image: product.image,
+      rating: product.rating
+    });
+  };
+
+  if (isLoading) {
+    return (
+      <section className={styles.section}>
+        <div className={styles.header}>
+            <Skeleton width="200px" height="40px" />
+        </div>
+        <div className={styles.productsGrid}>
+            {[...Array(8)].map((_, i) => (
+                <div key={i} className={styles.card}>
+                     <Skeleton width="100%" height="250px" />
+                     <Skeleton width="80%" height="20px" style={{ marginTop: "10px" }} />
+                     <Skeleton width="40%" height="20px" style={{ marginTop: "5px" }} />
+                </div>
+            ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (error) return null; // Or some error UI
+
+  // Taking first 8 items for the display
+  const displayProducts = products?.slice(0, 8) || [];
+
   return (
-    <section className="explore-section">
-      <div className="explore-header">
-        <div className="title-left">
-          <div className="section-label">
-            <div className="color-line"></div>
-            <h3>Our Products</h3>
+    <section className={styles.section}>
+      <div className={styles.header}>
+        <div className={styles.titleGroup}>
+          <div className={styles.label}>
+            <div className={styles.labelLine}></div>
+            <span>Our Products</span>
           </div>
           <h2>Explore Our Products</h2>
         </div>
 
-        <div className="arrow-buttons">
-          <Button className="arrow-btn">
-            <ChevronLeftIcon />
-          </Button>
-          <Button className="arrow-btn">
-            <ChevronRightIcon />
-          </Button>
+        <div className={styles.arrows}>
+          <button className={styles.arrowBtn} aria-label="Previous">
+            <ChevronLeft size={24} />
+          </button>
+          <button className={styles.arrowBtn} aria-label="Next">
+            <ChevronRight size={24} />
+          </button>
         </div>
       </div>
 
-      <div className="products-grid">
-        {products.map((product) => (
-          <Card key={product.id} className="product-card">
-            <CardContent className="product-card-content">
-              <div className="product-image-container">
-                {product.hasAddToCart && (
-                  <div
-                    className="add-to-cart"
-                    onClick={() => handleAddToCart(product)}
-                  >
-                    Add To Cart
-                  </div>
-                )}
-
-                <div className="product-icons">
-                  <Button className="icon-btn">
-                    <HeartIcon size={18} />
-                  </Button>
-                  <Button className="icon-btn">
-                    <EyeIcon size={18} />
-                  </Button>
-                </div>
-
-                {product.hasNew && <Badge className="new-badge">NEW</Badge>}
-
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="product-image"
-                />
+      <div className={styles.productsGrid}>
+        {displayProducts.map((product) => (
+          <Link to={`/product/${product.id}`} key={product.id} className={styles.card} style={{ textDecoration: "none" }}>
+            <div className={styles.imageContainer}>
+              <div
+                className={styles.addToCart}
+                onClick={(e) => handleAddToCart(e, product)}
+              >
+                Add To Cart
               </div>
 
-              <div className="product-info">
-                <h3>{product.name}</h3>
-                <p className="price">{product.price}</p>
+              <div className={styles.icons}>
+                <button 
+                    className={styles.iconBtn} 
+                    aria-label="Wishlist"
+                    onClick={(e) => handleFavorite(e, product)}
+                >
+                  <Heart 
+                    size={20} 
+                    fill={isFavorite(product.id) ? "#db4444" : "none"} 
+                    color={isFavorite(product.id) ? "#db4444" : "currentColor"}
+                  />
+                </button>
+                <button className={styles.iconBtn} aria-label="View" onClick={(e) => e.preventDefault()}>
+                  <Eye size={20} />
+                </button>
+              </div>
 
-                <div className="rating">
+              <img
+                src={product.image}
+                alt={product.title}
+                className={styles.productImage}
+              />
+            </div>
+
+            <div className={styles.info}>
+              <h3>{product.title}</h3>
+              <div className={styles.price}>${product.price}</div>
+
+              <div className={styles.rating}>
+                <div className={styles.stars}>
                   {[...Array(5)].map((_, i) => (
-                    <img
-                      key={i}
-                      className="star"
-                      src="/figmaAssets/vector.svg"
-                      alt="Star"
-                    />
+                     <Star
+                     key={i}
+                     size={16}
+                     fill={i < Math.floor(product.rating.rate) ? "#FFAD33" : "none"}
+                     color={i < Math.floor(product.rating.rate) ? "#FFAD33" : "#BFBFBF"}
+                   />
                   ))}
-                  <span className="reviews">({product.reviews})</span>
                 </div>
+                <span className={styles.reviews}>({product.rating.count})</span>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </Link>
         ))}
       </div>
 
-      <Button className="view-all-btn">View All Products</Button>
+      <button className={styles.viewAllBtn}>View All Products</button>
     </section>
   );
 };

@@ -1,0 +1,149 @@
+.footer {
+  background-color: var(--text-primary); /* Black */
+  color: var(--white);
+  padding: 80px 0 20px;
+  margin-top: 60px;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.column h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.column p, .column a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.column a:hover {
+  text-decoration: underline;
+}
+
+.subscribeBox {
+  display: flex;
+  align-items: center;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  padding: 8px;
+  margin-top: 16px;
+  max-width: 250px;
+}
+
+.input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  flex: 1;
+  outline: none;
+  font-size: 14px;
+}
+
+.sendBtn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.downloadSection {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.qr {
+  width: 80px;
+  height: 80px;
+}
+
+.appLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.appLinks img {
+  height: 30px;
+  width: auto;
+  cursor: pointer;
+}
+
+.socialIcons {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.socialBtn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.socialBtn:hover {
+  transform: translateY(-3px);
+}
+
+.bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.copyright {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer {
+    padding: 40px 0 20px;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    text-align: center;
+  }
+  
+  .subscribeBox {
+    margin: 16px auto 0;
+  }
+
+  .downloadSection {
+    justify-content: center;
+  }
+
+  .socialIcons {
+    justify-content: center;
+  }
+}

@@ -1,11 +1,12 @@
 import React from "react";
 import { Heart, Eye } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useCart } from "../../context/CartContext";
+import { useFavorites } from "../../context/FavoritesContext";
 import "./ProductCard.css";
 
 export function ProductCard({ product, discount }) {
   const { addToCart } = useCart();
+  const { isFavorite, toggleFavorite } = useFavorites();
 
   const handleAddToCart = (e) => {
     e.preventDefault();
@@ -16,6 +17,12 @@ export function ProductCard({ product, discount }) {
       price: product.price,
       image: product.image,
     });
+  };
+
+  const handleFavorite = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleFavorite(product);
   };
 
   const originalPrice = discount
@@ -29,8 +36,16 @@ export function ProductCard({ product, discount }) {
           {discount && <div className="discount-badge">-{discount}%</div>}
 
           <div className="icons">
-            <button className="icon-btn" onClick={(e) => e.preventDefault()}>
-              <Heart size={18} />
+            <button
+              className="icon-btn"
+              onClick={handleFavorite}
+              aria-label="Add to Favorites"
+            >
+              <Heart
+                size={18}
+                fill={isFavorite(product.id) ? "#db4444" : "none"}
+                color={isFavorite(product.id) ? "#db4444" : "currentColor"}
+              />
             </button>
             <button className="icon-btn" onClick={(e) => e.preventDefault()}>
               <Eye size={18} />

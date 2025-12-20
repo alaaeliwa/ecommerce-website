@@ -1,7 +1,7 @@
 import React from "react";
-import { ArrowRightIcon } from "lucide-react";
-import { Button } from "../../components/ui/button";
-import "./CategoryScreenSection.css";
+import { ArrowRight, ChevronRight } from "lucide-react";
+import styles from "./CategoryScreenSection.module.css";
+import { ASSETS } from "../../lib/assets";
 
 const carouselDots = [
   { active: false },
@@ -25,59 +25,43 @@ const categoryItems = [
 
 export const CategoryScreenSection = () => {
   return (
-    <section className="category-section">
-      <div className="category-layout">
+    <section className={styles.section}>
+      <div className={styles.container}>
         {/* Sidebar */}
-        <aside className="sidebar">
+        <aside className={styles.sidebar}>
           {categoryItems.map((item, i) => (
-            <button key={i} className="category-item">
+            <button key={i} className={styles.categoryItem}>
               {item.label}
-              {item.hasDropdown && (
-                <img src="/figmaAssets/dropdown-1.svg" alt="Dropdown" />
-              )}
+              {item.hasDropdown && <ChevronRight size={20} />}
             </button>
           ))}
         </aside>
-        <div className="category-container">
-          {/* Left Content */}
-          <div className="category-info">
-            <div className="brand">
-              <img
-                className="brand-logo"
-                alt="Apple logo"
-                src="/figmaAssets/1200px-apple-gray-logo-1.png"
-              />
-              <span className="brand-text">iPhone 14 Series</span>
+
+        {/* Banner */}
+        <div className={styles.banner}>
+          <div className={styles.bannerContent}>
+            <div className={styles.brand}>
+              <img src={ASSETS.appleLogo} alt="Apple logo" />
+              <span>iPhone 14 Series</span>
             </div>
 
-            <h2 className="category-title">Up to 10% off Voucher</h2>
+            <h2 className={styles.bannerTitle}>Up to 10% off Voucher</h2>
 
-            <Button variant="link" className="shop-now-btn">
-              <div className="shop-now-text">
-                <span>Shop Now</span>
-                <img
-                  className="underline-img"
-                  alt="Underline"
-                  src="/figmaAssets/line-1.svg"
-                />
-              </div>
-              <ArrowRightIcon size={20} />
-            </Button>
+            <button className={styles.shopNow}>
+              Shop Now
+              <ArrowRight size={20} />
+            </button>
           </div>
 
-          {/* Right Image */}
-          <div className="category-image">
-            <img
-              src="/figmaAssets/hero-endframe--cvklg0xk3w6e-large-2.png"
-              alt="iPhone 14 Series hero"
-            />
+          <div className={styles.bannerImage}>
+            <img src={ASSETS.ui.heroFrame} alt="iPhone 14 Series hero" />
           </div>
-          {/* Dots */}
-          <div className="carousel-dots">
+
+          <div className={styles.dots}>
             {carouselDots.map((dot, index) => (
               <div
                 key={index}
-                className={`dot ${dot.active ? "active" : ""}`}
+                className={`${styles.dot} ${dot.active ? styles.activeDot : ""}`}
               />
             ))}
           </div>

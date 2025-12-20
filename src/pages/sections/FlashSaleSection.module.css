@@ -1,0 +1,156 @@
+.section {
+  width: 100%;
+  padding: 60px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.labelLine {
+  width: 20px;
+  height: 40px;
+  background-color: var(--primary);
+  border-radius: 4px;
+}
+
+.headerLeft h2 {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.arrowBtn {
+  width: 46px;
+  height: 46px;
+  background-color: var(--bg-secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.arrowBtn:hover {
+  background-color: #e0e0e0;
+}
+
+.categories {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.categories::-webkit-scrollbar {
+  display: none;
+}
+
+.categoryCard {
+  width: 170px;
+  height: 145px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.categoryIcon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  transition: filter 0.3s ease;
+}
+
+.categoryName {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.categoryCard:hover,
+.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+  box-shadow: 0px 1px 13px rgba(0, 0, 0, 0.05);
+}
+
+.categoryCard:hover .categoryIcon,
+.active .categoryIcon {
+  filter: brightness(0) invert(1);
+}
+
+.categoryCard:hover .categoryName,
+.active .categoryName {
+  color: var(--white);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section {
+    padding: 40px 20px;
+    gap: 30px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .headerLeft h2 {
+    font-size: 24px;
+  }
+  
+  .arrows {
+    align-self: flex-end;
+  }
+
+  .categories {
+    gap: 15px;
+  }
+
+  .categoryCard {
+    width: 140px;
+    height: 120px;
+  }
+}

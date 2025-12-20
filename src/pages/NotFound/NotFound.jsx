@@ -1,25 +1,31 @@
 import React from "react";
-import { Card, CardContent } from "../../components/ui/card";
-import { AlertCircle } from "lucide-react";
-import { Button } from "../../components/ui/button";
-import "./NotFound.css";
+import { Link } from "react-router-dom";
+import { Navbar } from "../../components/ui/Navbar";
+import { TopBanner } from "../../components/ui/TopBanner";
+import { FooterSection } from "../../components/ui/FooterSection";
+import styles from "./NotFound.module.css";
 
 export default function NotFound() {
   return (
-    <div className="notfound-container">
-      <Card className="notfound-card">
-        <CardContent className="notfound-card-content">
-          <div className="notfound-header">
-            <AlertCircle className="notfound-icon" />
-            <h1 className="notfound-title">404 Page Not Found</h1>
-          </div>
+    <>
+      <TopBanner />
+      <Navbar />
+      
+      <div className={styles.breadcrumb}>
+        <Link to="/">Home</Link> / <span>404 Error</span>
+      </div>
 
-          <p className="notfound-text">
-            Your visited page not found. You may go home page.
-          </p>
-          
-        </CardContent>
-      </Card>
-    </div>
+      <div className={styles.container}>
+        <h1 className={styles.title}>404 Not Found</h1>
+        <p className={styles.description}>
+          Your visited page not found. You may go home page.
+        </p>
+        <Link to="/" className={styles.homeBtn}>
+          Back to home page
+        </Link>
+      </div>
+
+      <FooterSection />
+    </>
   );
 }

@@ -1,19 +1,19 @@
 import React from "react";
-import "./NewArrivalsSection.css";
+import styles from "./NewArrivalsSection.module.css";
+import { ASSETS } from "../../lib/assets";
 
 const featuredProducts = [
   {
     id: 1,
     title: "PlayStation 5",
     description: "Black and White version of the PS5 coming out on sale.",
-    image: "/figmaAssets/ps5-slim-goedkope-playstation-large-1.png",
+    image: ASSETS.products.ps5,
   },
   {
     id: 2,
     title: "Women's Collections",
     description: "Featured woman collections that give you another vibe.",
-    image:
-      "/figmaAssets/attractive-woman-wearing-hat-posing-black-background-1.png",
+    image: ASSETS.products.womanHat,
   },
 ];
 
@@ -22,96 +22,79 @@ const smallProducts = [
     id: 3,
     title: "Speakers",
     description: "Amazon wireless speakers",
-    image:
-      "/figmaAssets/69-694768-amazon-echo-png-clipart-transparent-amazon-echo-png-1.png",
-    ellipseImage: "/figmaAssets/ellipse-24.svg",
+    image: ASSETS.products.speakers,
     bgColor: "#000",
   },
   {
     id: 4,
     title: "Perfume",
     description: "GUCCI INTENSE OUD EDP",
-    image: "/figmaAssets/652e82cd70aa6522dd785109a455904c.png",
-    ellipseImage: "/figmaAssets/ellipse-24-1.svg",
+    image: ASSETS.products.perfume,
     bgColor: "#000",
   },
 ];
 
 export const NewArrivalsSection = () => {
   return (
-    <section className="arrival-section">
+    <section className={styles.section}>
       {/* Section Header */}
-      <div className="arrival-header">
-        <div className="header-label">
-          <div className="label-line"></div>
-          <h3>Featured</h3>
+      <div className={styles.header}>
+        <div className={styles.label}>
+          <div className={styles.labelLine}></div>
+          <span>Featured</span>
         </div>
         <h2>New Arrival</h2>
       </div>
 
       {/* Product Layout */}
-      <div className="arrival-layout">
+      <div className={styles.grid}>
         {/* Left large product */}
-        <div className="arrival-large-card">
+        <div className={styles.largeCard}>
           <img
             src={featuredProducts[0].image}
             alt="PlayStation 5"
-            className="large-image"
+            className={styles.largeImage}
           />
-          <div className="large-content">
+          <div className={styles.content}>
             <h3>{featuredProducts[0].title}</h3>
             <p>{featuredProducts[0].description}</p>
-            <button className="shop-now">
-              Shop Now
-              <div className="underline"></div>
-            </button>
+            <button className={styles.shopNow}>Shop Now</button>
           </div>
         </div>
 
         {/* Right column */}
-        <div className="right-column">
+        <div className={styles.rightColumn}>
           {/* Top medium product */}
-          <div className="arrival-medium-card">
+          <div className={styles.mediumCard}>
             <img
               src={featuredProducts[1].image}
               alt="Women's Collections"
-              className="medium-image"
+              className={styles.mediumImage}
             />
-            <div className="medium-content">
+            <div className={styles.content}>
               <h3>{featuredProducts[1].title}</h3>
               <p>{featuredProducts[1].description}</p>
-              <button className="shop-now">
-                Shop Now
-                <div className="underline"></div>
-              </button>
+              <button className={styles.shopNow}>Shop Now</button>
             </div>
           </div>
 
           {/* Bottom small products */}
-          <div className="small-products">
+          <div className={styles.smallGrid}>
             {smallProducts.map((product) => (
               <div
                 key={product.id}
-                className="small-card"
+                className={styles.smallCard}
                 style={{ backgroundColor: product.bgColor }}
               >
                 <img
-                  src={product.ellipseImage}
-                  alt="ellipse"
-                  className="ellipse"
-                />
-                <img
                   src={product.image}
                   alt={product.title}
-                  className="small-image"
+                  className={styles.smallImage}
                 />
-                <div className="small-content">
+                <div className={styles.content}>
                   <h3>{product.title}</h3>
                   <p>{product.description}</p>
-                  <button className="shop-now">
-                    Shop Now
-                    <div className="underline"></div>
-                  </button>
+                  <button className={styles.shopNow}>Shop Now</button>
                 </div>
               </div>
             ))}

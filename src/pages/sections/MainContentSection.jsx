@@ -1,47 +1,46 @@
 import React from "react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import "./MainContentSection.css";
-
-const countdownData = [
-  { value: "23", label: "Hours" },
-  { value: "05", label: "Days" },
-  { value: "59", label: "Minutes" },
-  { value: "35", label: "Seconds" },
-];
+import styles from "./MainContentSection.module.css";
+import { ASSETS } from "../../lib/assets";
 
 export const MainContentSection = () => {
   return (
-    <section className="main-section-container">
-      <div className="background-blur" />
+    <div className={styles.sectionContainer}>
+      <div className={styles.backgroundBlur}></div>
 
-      <div className="main-container">
-        <div className="main-grid">
-          <div className="main-text">
-            <Badge className="category-badge">Categories</Badge>
+      <div className={styles.mainGrid}>
+        <div className={styles.mainText}>
+          <div className={styles.categoryBadge}>Categories</div>
+          <h2 className={styles.mainTitle}>Enhance Your Music Experience</h2>
 
-            <h2 className="main-title">Enhance Your Music Experience</h2>
-
-            <div className="countdown">
-              {countdownData.map((item, index) => (
-                <div key={index} className="countdown-item">
-                  <div className="countdown-value">{item.value}</div>
-                  <div className="countdown-label">{item.label}</div>
-                </div>
-              ))}
+          <div className={styles.countdown}>
+            <div className={styles.countdownItem}>
+              <span className={styles.countdownValue}>05</span>
+              <span className={styles.countdownLabel}>Days</span>
             </div>
-
-            <Button className="buy-now-btn">Buy Now!</Button>
+            <div className={styles.countdownItem}>
+              <span className={styles.countdownValue}>23</span>
+              <span className={styles.countdownLabel}>Hours</span>
+            </div>
+            <div className={styles.countdownItem}>
+              <span className={styles.countdownValue}>59</span>
+              <span className={styles.countdownLabel}>Minutes</span>
+            </div>
+            <div className={styles.countdownItem}>
+              <span className={styles.countdownValue}>35</span>
+              <span className={styles.countdownLabel}>Seconds</span>
+            </div>
           </div>
 
-          <div className="main-image">
-            <img
-              src="/figmaAssets/jbl-boombox-2-hero-020-x1--1--1.png"
-              alt="JBL Boombox"
-            />
-          </div>
+          <button className={styles.buyNowBtn}>Buy Now!</button>
+        </div>
+
+        <div className={styles.mainImage}>
+          <img
+            src={ASSETS.products.boombox}
+            alt="JBL Boombox"
+          />
         </div>
       </div>
-    </section>
+    </div>
   );
 };

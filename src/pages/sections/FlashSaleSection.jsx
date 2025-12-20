@@ -1,33 +1,15 @@
 import React from "react";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { Button } from "../../components/ui/button";
-import "./FlashSaleSection.css";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import styles from "./FlashSaleSection.module.css";
+import { ASSETS } from "../../lib/assets";
 
 const categories = [
-  {
-    name: "Phones",
-    icon: "/figmaAssets/category-cellphone.svg",
-  },
-  {
-    name: "Computers",
-    icon: "/figmaAssets/category-computer.svg",
-  },
-  {
-    name: "SmartWatch",
-    icon: "/figmaAssets/category-smartwatch.svg",
-  },
-  {
-    name: "Camera",
-    icon: "/figmaAssets/category-camera.svg",
-  },
-  {
-    name: "HeadPhones",
-    icon: "/figmaAssets/category-headphone.svg",
-  },
-  {
-    name: "Gaming",
-    icon: "/figmaAssets/category-gamepad.svg",
-  },
+  { name: "Phones", icon: ASSETS.categories.cellphone },
+  { name: "Computers", icon: ASSETS.categories.computer },
+  { name: "SmartWatch", icon: ASSETS.categories.smartwatch },
+  { name: "Camera", icon: ASSETS.categories.camera },
+  { name: "HeadPhones", icon: ASSETS.categories.headphone },
+  { name: "Gaming", icon: ASSETS.categories.gamepad },
 ];
 
 export const FlashSaleSection = () => {
@@ -36,45 +18,47 @@ export const FlashSaleSection = () => {
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % categories.length);
   };
+
   const handlePrev = () => {
-    setActiveIndex(
-      (prev) => (prev - 1 + categories.length) % categories.length
-    );
+    setActiveIndex((prev) => (prev - 1 + categories.length) % categories.length);
   };
 
   return (
-    <section className="flashsale-section">
-      <div className="flashsale-header">
-        <div className="header-left">
-          <div className="section-label">
-            <div className="label-line"></div>
-            <p>Categories</p>
+    <section className={styles.section}>
+      <div className={styles.header}>
+        <div className={styles.headerLeft}>
+          <div className={styles.label}>
+            <div className={styles.labelLine}></div>
+            <span>Categories</span>
           </div>
           <h2>Browse By Category</h2>
         </div>
 
-        <div className="arrows">
-          <Button className="arrow-btn" onClick={handlePrev}>
-            <ChevronLeftIcon />
-          </Button>
-          <Button className="arrow-btn" onClick={handleNext}>
-            <ChevronRightIcon />
-          </Button>
+        <div className={styles.arrows}>
+          <button className={styles.arrowBtn} onClick={handlePrev} aria-label="Previous Category">
+            <ChevronLeft size={24} />
+          </button>
+          <button className={styles.arrowBtn} onClick={handleNext} aria-label="Next Category">
+            <ChevronRight size={24} />
+          </button>
         </div>
       </div>
 
-      <div className="categories">
+      <div className={styles.categories}>
         {categories.map((category, index) => (
           <button
             key={index}
-            className={`category-card ${index === activeIndex ? "active" : ""}`}
+            className={`${styles.categoryCard} ${
+              index === activeIndex ? styles.active : ""
+            }`}
+            onClick={() => setActiveIndex(index)}
           >
             <img
               src={category.icon}
               alt={category.name}
-              className="category-icon"
+              className={styles.categoryIcon}
             />
-            <span className="category-name">{category.name}</span>
+            <span className={styles.categoryName}>{category.name}</span>
           </button>
         ))}
       </div>
